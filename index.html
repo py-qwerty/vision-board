@@ -1,20 +1,20 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vision Board · Mamen y Pablo</title>
+<title>Vision Board · Mandalart</title>
 <link rel="icon" href="/vision-board/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="apple-touch-icon" href="/vision-board/apple-touch-icon.png">
 <meta name="theme-color" content="#20473f">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Vision Board · Mamen y Pablo">
+<meta property="og:title" content="Vision Board · Mandalart">
 <meta property="og:description" content="Un objetivo, ocho áreas y pequeños pasos para avanzar. Crea tu tablero Mandalart con fotos y palabras.">
 <meta property="og:url" content="https://py-qwerty.github.io/vision-board/">
-<meta property="og:image" content="https://py-qwerty.github.io/vision-board/vision-board.png">
+<meta property="og:image" content="https://py-qwerty.github.io/vision-board/mandalart.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vision Board de Mamen y Pablo con una cuadrícula Mandalart en tonos pastel.">
+<meta property="og:image:alt" content="Vision Board Mandalart con una cuadrícula Mandalart en tonos pastel.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#233f39;font:15px/1.45 system-ui}main{max-width:1120px;padding:32px 18px;margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 small{font-size:11px;letter-spacing:.23em;font-weight:700;color:#88613d}h1,h2{font:normal clamp(36px,5vw,58px)/1.1 Georgia;margin:6px 0;letter-spacing:-.04em}h1 i{color:#b5664a}h2{font-size:32px}p,footer{color:#526962;font-size:14px}button,.pick{cursor:pointer;border:none;background:#204e44;color:white;padding:13px 20px;font:600 14px system-ui;border-radius:28px}button:hover,.pick:hover{filter:brightness(.93)}button:focus-visible,.pick:focus-within{outline:3px solid #b46c31;outline-offset:2px}
@@ -23,15 +23,15 @@ small{font-size:11px;letter-spacing:.23em;font-weight:700;color:#88613d}h1,h2{fo
 .area{background:var(--tone);font-weight:700}.goal{background:#20473f;color:#fff4d8;font-weight:700}.empty{font-size:12px}.action.empty{color:#75877d80;font:20px Georgia}.action.empty:hover{color:#24483e;background:white}.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.photo span{z-index:1;background:#132d28bf;color:white;padding:4px;border-radius:5px}.cell span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:pre-line}
 dialog{width:min(440px,94vw);padding:24px;border:0;border-radius:22px;background:#fffdf8;color:inherit}dialog::backdrop{background:#102e29a6}textarea{width:100%;resize:vertical;font:16px system-ui;color:inherit;border:1px solid #bccbc5;border-radius:12px;padding:12px;margin:12px 0}#preview{width:100%;max-height:32vh;object-fit:contain;border-radius:12px}.light,.pick{background:#e8eee8;color:#23483f}.pick{position:relative}input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}form>.row:last-child{margin-top:24px}#status{font-weight:600}
 @media(max-width:740px){main{padding:16px 10px}#scroll{margin-top:8px}header button{padding:10px 14px}}
-a{color:#204e44;font-weight:600;text-decoration:none;padding:9px}a:hover{text-decoration:underline}nav{margin-bottom:20px}#home{max-width:760px;margin:12vh auto;text-align:center}#home .row{margin:36px 0}#home a{flex:1;padding:55px 20px;border-radius:22px;background:#f6cebd;font:36px Georgia}#home a+a{background:#bde3de}#tools{justify-content:flex-start}body[data-owner] nav,body[data-owner] #tools{display:none}</style></head><body>
-<main id="home" hidden><small>✳ &nbsp; MAMEN &amp; PABLO</small><h1>Vision <i>Board</i></h1><p>Elegid un tablero para empezar.</p><div class="row"><a href="?tablero=Mamen">Mamen ↗</a><a href="?tablero=Pablo">Pablo ↗</a></div><p>Los dos tableros se guardan por separado en este navegador. Para ver los cambios de otra persona en otro dispositivo, pedidle una copia.</p></main>
-<main id="workspace" hidden><nav><a href="./index.html">← Inicio</a><a href="?tablero=Mamen">Mamen</a><a href="?tablero=Pablo">Pablo</a></nav><header><div><small>✳ &nbsp; NUESTRO MANDALART</small><h1>Mamen <i>&amp;</i> Pablo</h1></div><div class="row"><button id="png" class="light">Descargar imagen</button><button id="save">↓ &nbsp; Guardar copia editable</button></div></header>
-<p>Empezad por el objetivo central. Elegid ocho áreas a su alrededor y añadid hasta ocho acciones en cada bloque del mismo color.</p>
+details button{margin:8px}summary{cursor:pointer}#tools{justify-content:flex-start}body[data-owner] nav,body[data-owner] #tools{display:none}</style></head><body>
+<main id="workspace" hidden><header><div><small>✳ &nbsp; MANDALART</small><h1>Vision <i>Board</i></h1></div><div class="row"><button id="png" class="light">Descargar imagen</button><button id="save">↓ &nbsp; Guardar copia editable</button></div></header>
+<p>Empieza por el objetivo central. Elige ocho áreas a su alrededor y añade hasta ocho acciones en cada bloque del mismo color.</p>
 <div id="scroll"><div id="board"></div></div>
-<footer><span>Pulsad cualquier casilla para añadir texto o una imagen. Cada área se actualiza en ambos sitios.</span><span id="status" role="status">0 de 64 acciones</span></footer>
-<p><span id="notice">Al aplicar, se guarda en este navegador. No hay sincronización entre dispositivos. Guardad una copia antes de borrar los datos del navegador.</span></p><div class="row" id="tools"><button class="light" id="share">Exportar datos</button><label class="pick">Importar datos<input id="import" type="file" accept=".json"></label></div><p id="feedback" role="status">Para compartir, enviad el archivo de datos por privado. Importarlo sustituye el tablero seleccionado.</p></main>
+<footer><span>Pulsa cualquier casilla para añadir texto o una imagen. Cada área se actualiza en ambos sitios.</span><span id="status" role="status">0 de 64 acciones</span></footer>
+<p><span id="notice">Al aplicar, se guarda en este navegador. No hay sincronización entre dispositivos. Guarda una copia antes de borrar los datos del navegador.</span></p><div class="row" id="tools"><button class="light" id="share">Exportar datos</button><label class="pick">Importar datos<input id="import" type="file" accept=".json"></label></div><p id="feedback" role="status">Compartir el enlace solo muestra la plantilla. Para compartir tu contenido, envía el archivo de datos por privado.</p>
+<details hidden id="legacy"><summary>Recuperar tableros anteriores</summary><p>Descarga una copia y usa «Importar datos» para abrirla. Exporta antes tu tablero actual. Los originales se conservan.</p></details></main>
 <dialog id="editor"><form id="form"><small>MANDALART</small><h2 id="heading"></h2>
-<textarea aria-label="Texto de la casilla" rows="3" placeholder="Escribid aquí…" autofocus></textarea>
+<textarea aria-label="Texto de la casilla" rows="3" placeholder="Escribe aquí…" autofocus></textarea>
 <img id="preview" alt="Imagen elegida" hidden>
 <div class="row"><label class="pick">Elegir imagen<input type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><button type="button" class="light" id="remove" hidden>Quitar imagen</button></div>
 <p role="alert" id="error"></p><div class="row"><button type="button" class="light" id="cancel">Cancelar</button><button id="apply">Aplicar</button></div></form></dialog>
@@ -39,9 +39,9 @@ a{color:#204e44;font-weight:600;text-decoration:none;padding:9px}a:hover{text-de
 <script>
 const $=s=>document.querySelector(s),dataNode=$('#data'),items=JSON.parse(dataNode.textContent);
 dataNode.textContent='{}';
-const standalone=document.body.dataset.owner,owner=standalone||new URLSearchParams(location.search).get('tablero');
+const standalone=document.body.dataset.owner,owner='Mandalart';
 let db,revision=0;
-const source='<!doctype html>\n'+document.documentElement.outerHTML.replace('<body>', '<body data-owner="'+(owner==='Mamen'?'Mamen':'Pablo')+'">');
+const source='<!doctype html>\n'+document.documentElement.outerHTML.replace('<body>', '<body data-owner="copy">').replace(/vision-board-[a-z]+-[a-z]+/g,'vision-board-local');
 const colors=['#f6cebd','#f4e0a6','#c7dfcc','#c9dfed','','#dfd2ef','#efd0da','#bde3de','#e4dfbf'];
 const number=i=>i<4?i+1:i;
 const dialog=$('dialog'),field=$('textarea'),file=$('#editor input');
@@ -76,17 +76,17 @@ file.onchange=async()=>{
  const canvas=document.createElement('canvas'),scale=Math.min(1,960/Math.max(img.naturalWidth,img.naturalHeight));
  canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);show(canvas.toDataURL('image/webp',.86))
- }catch{if(n===version){$('#error').textContent='No se pudo leer la imagen. Probad otra.';$('#apply').disabled=false}}
+ }catch{if(n===version){$('#error').textContent='No se pudo leer la imagen. Prueba otra.';$('#apply').disabled=false}}
  finally{URL.revokeObjectURL(url)}
 };
 $('#form').onsubmit=e=>{e.preventDefault();const text=field.value.trim();if(text||picture)items[key]={text,image:picture};else delete items[key];dirty=true;dialog.close();draw();persist()};
 $('#save').onclick=()=>{
  const html=source.replace('id="data">{}</scr'+'ipt>',()=> 'id="data">'+JSON.stringify(items).replaceAll('<','\\u003c')+'</scr'+'ipt>');
- const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));link.download='Mandalart-'+owner+'.html';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000);if(standalone)dirty=false;draw()
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));link.download='Mandalart.html';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000);if(standalone)dirty=false;draw()
 };
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
 function failure(){
- $('#notice').textContent='No se pudo guardar en el navegador. Guardad una copia editable antes de salir.'
+ $('#notice').textContent='No se pudo guardar en el navegador. Guarda una copia editable antes de salir.'
 }
 function persist(){
  if(standalone)return;
@@ -101,40 +101,52 @@ function persist(){
 }
 function start(){
  $('#workspace').hidden=false;document.title='Vision Board · '+owner;
- $('#workspace h1').textContent=owner;
- if(standalone){$('#notice').textContent='Copia independiente. Guardad otra copia para conservar los cambios.';$('#feedback').hidden=true}
+ 
+ if(standalone){$('#notice').textContent='Copia independiente. Guarda otra copia para conservar los cambios.';$('#feedback').hidden=true}
  draw()
 }
-if(!['Mamen','Pablo'].includes(owner))$('#home').hidden=false;
-else if(standalone)start();
+if(standalone)start();
 else try{
  const req=indexedDB.open('vision-board-mamen-pablo',1);
  req.onupgradeneeded=()=>req.result.createObjectStore('boards');
  req.onerror=()=>{failure();start()};
  req.onsuccess=()=>{
  db=req.result;
- const read=db.transaction('boards').objectStore('boards').get(owner);
+ const store=db.transaction('boards').objectStore('boards'),read=store.get(owner);
+ const cursor=store.openCursor();
+ let count=0;
+ cursor.onsuccess=()=>{
+ const entry=cursor.result;if(!entry)return;
+ if(entry.key!==owner&&Object.keys(entry.value).length){
+ const saved=entry.value,number=++count,btn=document.createElement('button');
+ btn.className='light';btn.textContent='Descargar tablero '+number+' · '+(saved.goal?.text?.slice(0,30)||Object.keys(saved).length+' casillas');
+ btn.onclick=()=>exportData(saved,'Tablero-anterior-'+number);
+ $('#legacy').hidden=false;$('#legacy').append(btn)
+ }
+ entry.continue()
+ };
  read.onsuccess=()=>{Object.assign(items,read.result);start()};
  read.onerror=()=>{db=null;failure();start()}
  }
 }catch{failure();start()}
-$('#share').onclick=()=>{
- const link=document.createElement('a');link.download='Datos-'+owner+'.json';
+$('#share').onclick=()=>exportData(items,'Datos-Mandalart');
+function exportData(items,name){
+ const link=document.createElement('a');link.download=name+'.json';
  link.href=URL.createObjectURL(new Blob([JSON.stringify({owner,items})],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000)
 };
 $('#import').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;e.target.value='';
  try{
  const obj=JSON.parse(await f.text());
- if(obj.owner!==owner)throw Error();
+ if(!obj.items||typeof obj.items!=='object'||Array.isArray(obj.items))throw Error();
  const clean={};
  for(const [id,v] of Object.entries(obj.items)){
  if(!/^(goal|area[1-8]|[1-8]-[1-8])$/.test(id)||typeof v.text!=='string'||typeof v.image!=='string'||(v.image&&!/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v.image)))throw Error();
  clean[id]={text:v.text,image:v.image}
  }
- if(!confirm('¿Sustituir el tablero local de '+owner+' por esta copia? Se perderán los cambios locales anteriores.'))return;
- Object.keys(items).forEach(k=>delete items[k]);Object.assign(items,clean);dirty=true;draw();persist();$('#feedback').textContent='Datos importados de '+owner
- }catch{$('#feedback').textContent='Seleccionad un archivo de datos válido de '+owner+'.'}
+ if(!confirm('¿Sustituir tu tablero local por esta copia? Se perderán los cambios locales anteriores.'))return;
+ Object.keys(items).forEach(k=>delete items[k]);Object.assign(items,clean);dirty=true;draw();persist();$('#feedback').textContent='Datos importados'
+ }catch{$('#feedback').textContent='Selecciona un archivo de datos válido.'}
 }
 $('#png').onclick=async()=>{
  const canvas=document.createElement('canvas');canvas.width=3600;canvas.height=3120;
