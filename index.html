@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandalart · Mamen y Pablo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#233f39;font:15px/1.45 system-ui}main{max-width:1120px;padding:32px 18px;margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small{font-size:11px;letter-spacing:.23em;font-weight:700;color:#88613d}h1,h2{font:normal clamp(36px,5vw,58px)/1.1 Georgia;margin:6px 0;letter-spacing:-.04em}h1 i{color:#b5664a}h2{font-size:32px}p,footer{color:#526962;font-size:14px}button,.pick{cursor:pointer;border:none;background:#204e44;color:white;padding:13px 20px;font:600 14px system-ui;border-radius:28px}button:hover,.pick:hover{filter:brightness(.93)}button:focus-visible,.pick:focus-within{outline:3px solid #b46c31;outline-offset:2px}
+#scroll{overflow:auto;padding:5px;margin:18px -5px}#board,section{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#board{min-width:720px}section{gap:4px;padding:5px;background:var(--tone);border-radius:16px}section:nth-child(5){background:#30564e}
+.cell{padding:4px;position:relative;overflow:hidden;border-radius:11px;aspect-ratio:1.28;width:100%;background:#ffffffdb;color:#243b37;font-size:clamp(12px,1.15vw,15px);line-height:1.18;font-weight:500;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center}
+.area{background:var(--tone);font-weight:700}.goal{background:#20473f;color:#fff4d8;font-weight:700}.empty{font-size:12px}.action.empty{color:#75877d80;font:20px Georgia}.action.empty:hover{color:#24483e;background:white}.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.photo span{z-index:1;background:#132d28bf;color:white;padding:4px;border-radius:5px}.cell span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:pre-line}
+dialog{width:min(440px,94vw);padding:24px;border:0;border-radius:22px;background:#fffdf8;color:inherit}dialog::backdrop{background:#102e29a6}textarea{width:100%;resize:vertical;font:16px system-ui;color:inherit;border:1px solid #bccbc5;border-radius:12px;padding:12px;margin:12px 0}#preview{width:100%;max-height:32vh;object-fit:contain;border-radius:12px}.light,.pick{background:#e8eee8;color:#23483f}.pick{position:relative}input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}form>.row:last-child{margin-top:24px}#status{font-weight:600}
+@media(max-width:740px){main{padding:16px 10px}#scroll{margin-top:8px}header button{padding:10px 14px}}
+a{color:#204e44;font-weight:600;text-decoration:none;padding:9px}a:hover{text-decoration:underline}nav{margin-bottom:20px}#home{max-width:760px;margin:12vh auto;text-align:center}#home .row{margin:36px 0}#home a{flex:1;padding:55px 20px;border-radius:22px;background:#f6cebd;font:36px Georgia}#home a+a{background:#bde3de}#tools{justify-content:flex-start}body[data-owner] nav,body[data-owner] #tools{display:none}</style></head><body>
+<main id="home" hidden><small>✳ &nbsp; MAMEN &amp; PABLO</small><h1>Vision <i>Board</i></h1><p>Elegid un tablero para empezar.</p><div class="row"><a href="?tablero=Mamen">Mamen ↗</a><a href="?tablero=Pablo">Pablo ↗</a></div><p>Los dos tableros se guardan por separado en este navegador. Para ver los cambios de otra persona en otro dispositivo, pedidle una copia.</p></main>
+<main id="workspace" hidden><nav><a href="./index.html">← Inicio</a><a href="?tablero=Mamen">Mamen</a><a href="?tablero=Pablo">Pablo</a></nav><header><div><small>✳ &nbsp; NUESTRO MANDALART</small><h1>Mamen <i>&amp;</i> Pablo</h1></div><div class="row"><button id="png" class="light">Descargar imagen</button><button id="save">↓ &nbsp; Guardar copia editable</button></div></header>
+<p>Empezad por el objetivo central. Elegid ocho áreas a su alrededor y añadid hasta ocho acciones en cada bloque del mismo color.</p>
+<div id="scroll"><div id="board"></div></div>
+<footer><span>Pulsad cualquier casilla para añadir texto o una imagen. Cada área se actualiza en ambos sitios.</span><span id="status" role="status">0 de 64 acciones</span></footer>
+<p><span id="notice">Al aplicar, se guarda en este navegador. No hay sincronización entre dispositivos. Guardad una copia antes de borrar los datos del navegador.</span></p><div class="row" id="tools"><button class="light" id="share">Exportar datos</button><label class="pick">Importar datos<input id="import" type="file" accept=".json"></label></div><p id="feedback" role="status">Para compartir, enviad el archivo de datos por privado. Importarlo sustituye el tablero seleccionado.</p></main>
+<dialog id="editor"><form id="form"><small>MANDALART</small><h2 id="heading"></h2>
+<textarea aria-label="Texto de la casilla" rows="3" placeholder="Escribid aquí…" autofocus></textarea>
+<img id="preview" alt="Imagen elegida" hidden>
+<div class="row"><label class="pick">Elegir imagen<input type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><button type="button" class="light" id="remove" hidden>Quitar imagen</button></div>
+<p role="alert" id="error"></p><div class="row"><button type="button" class="light" id="cancel">Cancelar</button><button id="apply">Aplicar</button></div></form></dialog>
+<script type="application/json" id="data">{}</script>
+<script>
+const $=s=>document.querySelector(s),dataNode=$('#data'),items=JSON.parse(dataNode.textContent);
+dataNode.textContent='{}';
+const standalone=document.body.dataset.owner,owner=standalone||new URLSearchParams(location.search).get('tablero');
+let db,revision=0;
+const source='<!doctype html>\n'+document.documentElement.outerHTML.replace('<body>', '<body data-owner="'+(owner==='Mamen'?'Mamen':'Pablo')+'">');
+const colors=['#f6cebd','#f4e0a6','#c7dfcc','#c9dfed','','#dfd2ef','#efd0da','#bde3de','#e4dfbf'];
+const number=i=>i<4?i+1:i;
+const dialog=$('dialog'),field=$('textarea'),file=$('#editor input');
+let key,picture,dirty=false,version=0;
+function draw(){
+ const board=$('#board');board.replaceChildren();
+ colors.forEach((color,b)=>{
+ const group=document.createElement('section');group.style.setProperty('--tone',color);board.append(group);
+ colors.forEach((_,c)=>{
+ const a=number(b===4?c:b),type=b===4&&c===4?'goal':b===4||c===4?'area':'action';
+ const title=type==='goal'?'Objetivo central':type==='area'?'Área '+a:'Área '+a+' · Acción '+number(c);
+ const id=type==='goal'?'goal':type==='area'?'area'+a:a+'-'+number(c);
+ const {text='',image=''}=items[id]||{},button=document.createElement('button');
+ button.className='cell '+type+(image?' photo':text?'':' empty');
+ if(type==='area')button.style.setProperty('--tone',colors[b===4?c:b]);
+ button.title=title+(text?' — '+text:'');button.setAttribute('aria-label',button.title);
+ if(image){const img=new Image();img.alt='';img.src=image;button.append(img)}
+ if(text||!image){const span=document.createElement('span');span.textContent=text||(type==='action'?'+':title);button.append(span)}
+ button.onclick=()=>{key=id;$('#heading').textContent=title;field.value=text;file.value='';$('#error').textContent='';show(image);dialog.showModal()};
+ group.append(button)
+ })});
+ $('#status').textContent=Object.keys(items).filter(k=>k.includes('-')).length+' de 64 acciones'+(dirty?' · Sin guardar':'')
+}
+function show(url){picture=url;$('#preview').hidden=$('#remove').hidden=!url;$('#preview').src=url;$('#apply').disabled=false}
+$('#cancel').onclick=()=>dialog.close();
+dialog.onclose=()=>version++;
+$('#remove').onclick=()=>{version++;file.value='';show('')};
+file.onchange=async()=>{
+ const f=file.files[0];if(!f)return;
+ const n=++version,url=URL.createObjectURL(f);$('#apply').disabled=true;$('#error').textContent='';
+ try{const img=new Image();img.src=url;await img.decode();if(n!==version)return;
+ const canvas=document.createElement('canvas'),scale=Math.min(1,960/Math.max(img.naturalWidth,img.naturalHeight));
+ canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+ canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);show(canvas.toDataURL('image/webp',.86))
+ }catch{if(n===version){$('#error').textContent='No se pudo leer la imagen. Probad otra.';$('#apply').disabled=false}}
+ finally{URL.revokeObjectURL(url)}
+};
+$('#form').onsubmit=e=>{e.preventDefault();const text=field.value.trim();if(text||picture)items[key]={text,image:picture};else delete items[key];dirty=true;dialog.close();draw();persist()};
+$('#save').onclick=()=>{
+ const html=source.replace('id="data">{}</scr'+'ipt>',()=> 'id="data">'+JSON.stringify(items).replaceAll('<','\\u003c')+'</scr'+'ipt>');
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));link.download='Mandalart-'+owner+'.html';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000);if(standalone)dirty=false;draw()
+};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+function failure(){
+ $('#notice').textContent='No se pudo guardar en el navegador. Guardad una copia editable antes de salir.'
+}
+function persist(){
+ if(standalone)return;
+ if(!db)return failure();
+ const n=++revision;
+ try{
+ const tx=db.transaction('boards','readwrite');
+ tx.oncomplete=()=>{if(n===revision){dirty=false;draw();$('#notice').textContent='Guardado en este navegador · '+owner+'. No se sincroniza con otros dispositivos.'}};
+ tx.onabort=failure;
+ tx.objectStore('boards').put(items,owner)
+ }catch{failure()}
+}
+function start(){
+ $('#workspace').hidden=false;document.title='Vision Board · '+owner;
+ $('#workspace h1').textContent=owner;
+ if(standalone){$('#notice').textContent='Copia independiente. Guardad otra copia para conservar los cambios.';$('#feedback').hidden=true}
+ draw()
+}
+if(!['Mamen','Pablo'].includes(owner))$('#home').hidden=false;
+else if(standalone)start();
+else try{
+ const req=indexedDB.open('vision-board-mamen-pablo',1);
+ req.onupgradeneeded=()=>req.result.createObjectStore('boards');
+ req.onerror=()=>{failure();start()};
+ req.onsuccess=()=>{
+ db=req.result;
+ const read=db.transaction('boards').objectStore('boards').get(owner);
+ read.onsuccess=()=>{Object.assign(items,read.result);start()};
+ read.onerror=()=>{db=null;failure();start()}
+ }
+}catch{failure();start()}
+$('#share').onclick=()=>{
+ const link=document.createElement('a');link.download='Datos-'+owner+'.json';
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({owner,items})],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+};
+$('#import').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value='';
+ try{
+ const obj=JSON.parse(await f.text());
+ if(obj.owner!==owner)throw Error();
+ const clean={};
+ for(const [id,v] of Object.entries(obj.items)){
+ if(!/^(goal|area[1-8]|[1-8]-[1-8])$/.test(id)||typeof v.text!=='string'||typeof v.image!=='string'||(v.image&&!/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v.image)))throw Error();
+ clean[id]={text:v.text,image:v.image}
+ }
+ if(!confirm('¿Sustituir el tablero local de '+owner+' por esta copia? Se perderán los cambios locales anteriores.'))return;
+ Object.keys(items).forEach(k=>delete items[k]);Object.assign(items,clean);dirty=true;draw();persist();$('#feedback').textContent='Datos importados de '+owner
+ }catch{$('#feedback').textContent='Seleccionad un archivo de datos válido de '+owner+'.'}
+}
+$('#png').onclick=async()=>{
+ const canvas=document.createElement('canvas');canvas.width=3600;canvas.height=3120;
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#faf8f2';ctx.fillRect(0,0,3600,3120);
+ ctx.fillStyle='#20473f';ctx.font='100px Georgia';ctx.fillText('Vision Board · '+owner,90,145);
+ const box=(x,y,w,h,r,color)=>{
+ ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=color;ctx.fill()
+ };
+ for(const [b,group] of [...$('#board').children].entries()){
+ const left=90+b%3*1150,top=220+Math.floor(b/3)*940;
+ box(left,top,1120,910,45,colors[b]||'#30564e');
+ for(const [c,cell] of [...group.children].entries()){
+ const x=left+14+c%3*368,y=top+14+Math.floor(c/3)*298,w=356,h=286;
+ ctx.save();box(x,y,w,h,34,getComputedStyle(cell).backgroundColor);ctx.clip();
+ const img=cell.querySelector('img');
+ if(img){
+ await img.decode();const k=Math.max(w/img.naturalWidth,h/img.naturalHeight),iw=img.naturalWidth*k,ih=img.naturalHeight*k;
+ ctx.drawImage(img,x+(w-iw)/2,y+(h-ih)/2,iw,ih)
+ }
+ const label=cell.classList.contains('action')&&cell.classList.contains('empty')?'':cell.textContent;
+ if(label){
+ let size=44,lines;
+ do{
+ ctx.font='600 '+size+'px system-ui';lines=[];
+ for(const paragraph of label.split('\n')){
+ let line='';
+ for(const word of paragraph.split(/(\s+)/)){
+ if(ctx.measureText(line+word).width>320&&line){lines.push(line);line=''}
+ for(const ch of word){if(ctx.measureText(line+ch).width>320){lines.push(line);line=''}line+=ch}
+ }
+ lines.push(line)
+ }
+ if(lines.length*size*1.2<262||size===1)break;
+ size--
+ }while(size>0);
+ if(img)box(x,y+(h-lines.length*size*1.2)/2-10,w,lines.length*size*1.2+20,0,'#132d28bf');
+ ctx.fillStyle=img?'white':getComputedStyle(cell).color;ctx.textAlign='center';ctx.textBaseline='middle';
+ lines.forEach((line,i)=>ctx.fillText(line.trim(),x+w/2,y+h/2+(i-(lines.length-1)/2)*size*1.2))
+ }
+ ctx.restore()
+ }
+ }
+ canvas.toBlob(blob=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Vision-Board-'+owner+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)})
+}
+</script></body></html>
